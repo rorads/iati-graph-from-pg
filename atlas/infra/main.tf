@@ -129,9 +129,9 @@ resource "aws_acm_certificate_validation" "site" {
 # Build ../api/build/trace.zip first: infra/build-api.sh
 
 variable "api_concurrency" {
-  description = "Most copies of the Lambda that may run at once: the cap on what a traffic spike can cost. -1 for no cap."
+  description = "Copies of the Lambda reserved, and the most that may run at once. -1 for none: this account is limited to 10 in total, which already caps the cost of a spike and leaves nothing to reserve."
   type        = number
-  default     = 5
+  default     = -1
 }
 
 resource "aws_iam_role" "api" {

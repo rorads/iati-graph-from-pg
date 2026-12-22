@@ -48,7 +48,7 @@ Data goes to `~/data/iati` (or `$IATI_DATA`), outside the repo.
 ## Hosting
 
 Static files on S3 and CloudFront, plus one Lambda for search and tracing that carries its own SQLite file (`infra/`).
-Nothing runs when nobody is looking.
+Nothing runs when nobody is looking. The Lambda and bucket only answer CloudFront.
 
     infra/build-api.sh && terraform -chdir=infra init && terraform -chdir=infra apply
     infra/deploy.sh
