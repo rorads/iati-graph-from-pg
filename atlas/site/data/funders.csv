@@ -1,0 +1,101 @@
+key,name,kind,usd,followed,of_linkable,unjoined,offmap,nameonly,nobody,redacted,internal,local
+44000,World Bank,multilateral,415980507983.0,,,0.814,99.186,,,,,0.604
+US-GOV-1,USAID,donor_gov,235795988474.0,1.006,1.997,49.379,15.95,6.008,0.792,25.068,1.796,1.778
+XM-DAC-46004,Asian Development Bank,multilateral,136140231655.01,,,3.326,24.519,72.069,,,0.086,3.706
+XI-IATI-IADB,Inter-American Development Bank,multilateral,90521560707.0,,,0.259,6.226,93.514,,,,1.049
+US-GOV-11,US State Department,donor_gov,88627496291.0,4.381,7.999,50.389,6.785,13.166,,18.112,7.167,0.429
+XM-DAC-46025,Islamic Development Bank,multilateral,74431477927.11,,,,,,100.0,,,
+GB-GOV-1,UK (FCDO),donor_gov,71670827208.873,11.535,14.371,68.733,9.523,8.964,0.455,0.788,0.002,1.904
+SE-0,Sweden,donor_gov,51456119119.18,1.303,2.154,59.217,26.359,13.08,0.039,,0.001,1.956
+DE-1,Germany (BMZ),donor_gov,45141983705.129,0.391,2.45,15.548,84.062,,,,,0.339
+XM-DAC-46002,African Development Bank,multilateral,43302588908.277,0.022,3.401,0.615,75.966,19.774,0.782,,2.841,2.794
+47045,Global Fund,multilateral,39879134964.47,,,25.848,7.646,66.506,0.0,,,11.857
+FR-3,France (AFD),donor_gov,33134814647.462,0.06,2.747,2.108,11.559,85.568,0.706,,,0.473
+NO-BRC-971277882,Norway (Norad),donor_gov,30113544606.826,0.185,0.54,34.14,41.413,23.553,0.708,,,0.179
+DAC-1601,Gates Foundation,foundation,29545942895.39,0.147,0.358,41.017,47.98,10.855,,,,4.793
+CA-3,Canada,donor_gov,28043479705.664,0.441,0.792,55.163,30.83,13.567,,,,0.074
+XM-DAC-3-1,Denmark,donor_gov,26017274181.493,10.89,18.004,49.594,29.579,2.53,3.336,,4.071,1.101
+XI-IATI-EC_INTPA,EU (DG INTPA),multilateral,25561082082.78,1.126,1.872,59.013,23.621,2.328,13.912,,,0.94
+XI-IATI-WBTF,World Bank trust funds,multilateral,22662377474.32,,,1.618,98.382,,,,,
+XM-DAC-7,Netherlands,donor_gov,20387595438.857,14.747,26.389,41.137,0.749,43.366,,,,1.813
+AU-5,Australia,donor_gov,18003854146.432,0.002,0.006,34.229,13.263,48.399,4.107,,,0.069
+XI-IATI-EBRD,European Bank for Reconstruction and Development,multilateral,17383785321.355,,,,8.256,91.744,,,,7.227
+US-GOV-14,US Health and Human Services,donor_gov,16183936457.0,0.003,0.041,7.472,11.01,34.902,,,46.613,13.05
+US-GOV-6,US Treasury,donor_gov,15600774873.0,,,88.321,9.437,1.673,,0.051,0.518,
+XI-IATI-EC_ECHO,EU humanitarian aid (ECHO),donor_gov,13845435449.678,11.201,14.602,65.508,15.348,7.799,0.144,,,0.053
+XI-IATI-UNPF,UN pooled funds,multilateral,12836944567.9,1.406,3.474,39.078,0.948,9.448,,,49.119,0.005
+XM-DAC-21-1,Ireland,donor_gov,12564362517.839,0.359,1.036,34.341,32.358,32.78,0.134,,0.028,0.537
+47122,Gavi,multilateral,10654212151.2,,,85.357,12.229,2.414,,,,0.287
+XM-DAC-41121,UNHCR,multilateral,10586135680.26,,,1.077,0.927,90.214,7.781,,,0.041
+FI-3,Ministry for Foreign Affairs of Finland,donor_gov,10032430492.777,,,29.322,70.079,0.599,,,,0.06
+XM-DAC-5-7,Germany - Federal Foreign Office,donor_gov,9598857251.836,0.513,0.79,64.387,13.125,18.858,3.117,,,0.053
+XM-DAC-41108,International Fund for Agricultural Development,multilateral,8617456665.63,,,,,,100.0,,,
+XI-BRIDGE-6385676864,Global Environment Facility,multilateral,8567976449.0,,,10.718,4.248,85.034,,,,0.411
+XM-OCHA-CBPF,United Nations Office for the Coordination of Humanitarian Affairs,multilateral,8138436488.58,2.102,4.815,41.548,8.283,48.068,,,,10.977
+XM-DAC-46007,Banco Centroamericano de Integración Económica,multilateral,7915015753.02,,,,9.988,90.012,,,,1.734
+XM-DAC-2-10,Belgium,donor_gov,7401356464.664,19.533,20.979,73.576,4.192,2.699,,,,1.106
+XM-DAC-576,UAE Ministry of Foreign Affairs,donor_gov,6828992882.79,,,6.325,59.777,33.373,,,0.526,3.199
+XM-DAC-41317,Green Climate Fund,multilateral,6585622586.3,,,79.858,1.581,18.561,,,,2.303
+US-GOV-18,Millennium Challenge Corporation,recipient_gov,6563827569.24,,,0.252,25.842,28.382,,,45.523,
+XM-DAC-41122,UNICEF,multilateral,6527080949.24,0.035,0.462,7.497,92.431,0.038,0.0,,,11.883
+GB-COH-03877777,British International Investment plc,donor_gov,5970691917.49,,,4.187,0.867,94.946,,,,84.931
+XM-DAC-6-4,AICS - Italian Agency for Cooperation and Development,donor_gov,5905375004.828,2.715,5.446,47.145,29.899,8.278,0.403,,11.559,
+XM-OCHA-HPC6770,King Salman Humanitarian Aid and Relief Centre,donor_gov,5510961722.173,0.181,0.493,36.618,3.628,46.894,12.207,,0.471,6.439
+XM-OCHA-CERF,UNOCHA - Central Emergency Response Fund (CERF),multilateral,4423928573.47,19.764,19.812,79.992,0.244,,,,,
+GB-GOV-10,UK - Department of Health and Social Care (DHSC),donor_gov,3554074386.303,17.119,34.65,32.286,50.498,0.253,,,-0.157,0.226
+US-GOV-10,Peace Corps,donor_gov,3496699131.0,,,,,,,,100.0,
+XM-DAC-918-3,European Investment Bank,multilateral,3354668937.367,,,,100.0,,,,,
+US-GOV-2,Department of Agriculture,donor_gov,3142148400.0,,,45.783,36.285,17.72,,0.047,0.165,0.055
+NO-BRC-917687811,Coalition for Epidemic Preparedness innovations,multilateral,3076921757.0,,,100.0,,,,,,
+US-GOV-9,Department of the Interior,donor_gov,2862919637.0,,,-0.139,9.446,90.673,,,0.02,-0.477
+XM-DAC-46027,FONPLATA Development Bank,multilateral,2835636414.57,,,,12.4,60.801,26.799,,,
+GB-GOV-25,UK - Department for Energy Security and Net Zero,donor_gov,2383740333.061,9.495,9.923,86.196,0.008,4.301,,,,
+XM-DAC-47086,Private Infrastructure Development Group,intl_ngo,2359453900.095,,,,,0.183,,,99.817,
+XM-DAC-46008,CAF Development bank of Latin America and the Caribbean,multilateral,2348253093.0,,,,,100.0,,,,
+US-GOV-20,Department of Energy,donor_gov,2131214935.0,,,0.018,,9.08,,,90.902,
+GB-GOV-13,"Department For Business, Energy & Industrial Strategy",donor_gov,1989274231.497,,,37.483,49.908,12.609,,,,0.008
+XM-DAC-928,World Health Organization,multilateral,1866060232.16,,,20.03,0.138,,79.832,,,
+XI-IATI-EC_FPI,European Commission - Service for Foreign Policy Instruments,donor_gov,1742472143.177,0.192,0.466,41.104,42.806,7.667,8.23,,,0.467
+XM-DAC-30010,Unitaid,multilateral,1735125674.12,0.458,1.079,41.994,14.693,42.717,,,0.138,2.637
+GB-GOV-26,"Department For Science, Innovation And Technology",donor_gov,1662037427.65,,,56.067,43.933,,,,,0.029
+GB-GOV-27,Ministry for Housing Communities and Local Government,donor_gov,1552533337.775,,,,100.0,,,,,
+KR-GOV-010,Office for Government Policy Coordination,donor_gov,1543511679.042,0.146,2.681,5.306,89.347,4.898,0.303,,,
+CH-4,Swiss Agency for Development and Cooperation (SDC),donor_gov,1394469994.881,1.852,3.303,54.206,11.447,32.495,,,,
+NL-KVK-83517626,Invest International B.V.,intl_firm,1245604994.466,,,0.252,1.798,97.95,,,,17.337
+GB-GOV-7,"Department for Environment, Food, and Rural Affairs",donor_gov,1164373328.898,3.691,5.05,69.404,0.139,25.429,1.327,,0.009,0.492
+XM-DAC-50-21,AECID Agencia Española de Cooperación Internacional para el Desarrollo,donor_gov,1021130384.191,,,18.728,56.531,,24.741,,,
+XM-OCHA-HPC8773,Education Cannot Wait,multilateral,1019244525.25,3.291,6.18,49.967,1.446,45.296,,,,0.113
+US-EIN-941655673,The William and Flora Hewlett Foundation,foundation,985249295.78,,,34.783,33.584,31.38,0.254,,,6.95
+XM-DAC-69-1,Ministry of Foreign and European Affairs of the Slovak Republic,donor_gov,885541847.753,,,68.866,1.352,29.141,0.333,,0.308,0.02
+GB-GOV-14,Department for Education,recipient_gov,843918375.0,,,,,100.0,,,,
+NL-KVK-27108436,Oxfam Novib,intl_ngo,765510334.453,7.93,24.776,24.076,3.441,60.654,,,3.899,11.276
+GB-CHC-220949,British Red Cross,intl_ngo,725215823.601,,,16.857,46.83,36.313,,,,24.846
+NL-KVK-41197577,SOS Children's Villages The Netherlands,foundation,691043644.011,80.684,99.913,0.071,16.392,2.451,,,0.403,14.798
+XM-DAC-47066,IOM,multilateral,651373573.57,,,,,100.0,,,,
+GB-CHC-1065972,IRC-UK,intl_ngo,608073356.044,97.826,99.398,0.593,0.015,0.794,0.772,,,0.035
+GB-CHC-292506,CARE International UK,intl_ngo,561053119.193,0.901,2.324,37.873,0.612,60.602,0.012,,,4.728
+XM-DAC-301-2,International Development Research Centre,donor_gov,528450208.295,0.168,0.997,16.694,8.854,74.284,,,,3.053
+GB-COH-213890,Save The Children UK,intl_ngo,522916527.722,,,56.692,,0.015,43.221,,0.072,
+NL-KVK-27378529,Netherlands Enterprise Agency,donor_gov,489357530.39,0.418,1.256,32.887,10.476,47.181,5.087,,3.952,1.961
+NL-KVK-40409352,The Netherlands Red Cross,intl_ngo,483794342.531,-0.023,-0.336,6.896,67.902,24.235,,,0.991,25.772
+GB-CHC-1062638,Disasters Emergency Committee,intl_ngo,480073186.292,31.249,34.472,59.401,9.351,,,,,
+US-GOV-17,Department of Labor,donor_gov,463972610.0,,,46.412,15.079,38.418,,0.091,,
+NL-KVK-72849770,Stichting Beheer Subsidiegelden DRA,foundation,426899723.72,96.428,99.658,0.331,3.212,,,,0.03,
+GB-CHC-202918,Oxfam GB,intl_ngo,420388941.907,,,,,100.0,,,,
+XM-DAC-46009,Caribbean Development Bank,multilateral,420322668.43,,,,,,100.0,,,
+GB-COH-03580586-GEC,Girls' Education Challenge - Fund Manager PwC,intl_firm,408808739.793,76.338,82.77,15.892,7.771,,,,,2.023
+NL-KVK-61172863,Stichting fondsbeheer DGGF lokaal MKB,foundation,407424304.75,,,,,19.852,80.148,,,1.017
+GB-CHC-207544,Sightsavers,intl_ngo,349760266.569,4.011,14.246,24.143,10.807,61.04,,,,1.854
+GB-COH-04105827,MannionDanniels,intl_firm,340480894.549,62.088,87.921,8.53,1.528,27.854,,,,2.292
+XM-DAC-41302,International Labour Organization (ILO),multilateral,335855391.71,,,18.685,2.919,63.925,14.471,,,2.833
+US-EIN-13-5660870,International Rescue Committee Inc.,intl_ngo,329178328.482,58.016,79.031,15.393,2.311,19.932,3.078,,1.271,2.361
+NL-KVK-27302841,Stichting SHO - Giro555,intl_ngo,323010728.183,50.661,51.799,47.142,,,,,2.197,0.311
+NL-KVK-41177385,Tearfund Nederland,intl_ngo,309540753.917,13.615,18.623,59.493,19.37,7.523,,,,0.261
+NL-KVK-41193594,Rutgers,intl_ngo,302949242.383,25.822,87.109,3.821,3.329,0.134,0.116,,66.778,18.393
+NL-KVK-41198890,Plan International Netherlands,intl_ngo,294710264.663,19.881,70.473,8.33,67.253,4.395,,,0.142,3.857
+US-GOV-21,Inter-American Foundation,donor_gov,284763056.0,,,3.017,0.986,70.408,,,25.589,0.093
+GB-COH-07026479,AgDevCo,intl_firm,277830758.0,,,,,100.0,,,,18.365
+GB-CHC-229476,International Planned Parenthood Federation,intl_ngo,260802201.811,77.648,92.232,6.54,8.883,6.711,,,0.218,31.94
+NL-KVK-41160054,Cordaid,intl_ngo,258374334.963,26.348,73.638,9.432,4.903,32.535,,,26.782,9.353
+US-GOV-12,Trade and Development Agency,donor_gov,255558916.0,,,2.766,6.194,89.88,,0.484,0.677,
+GB-COH-1364201,Plan International UK,intl_ngo,255339181.3,0.841,8.525,9.024,5.02,16.262,22.327,,46.528,3.229

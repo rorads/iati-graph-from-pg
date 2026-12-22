@@ -8,6 +8,13 @@ from common import connect, save, OUT
 c = connect()
 # Implausible values, excluded from every money total (currency slips and duplicates; the activities stay in the graph)
 c.execute("create or replace temp view bad as select * from (values ('imdmozambique'),('trustafrica')) v(prefix)")
+# Currency slips inside otherwise sound publishers (local currency tagged as euros or dollars): a single payment by an
+# NGO, firm or university above $20m and 40x that publisher's own 95th-percentile payment (or 200x its median, where it has few)
+c.execute("""create or replace temp table slip as with k as (select _link, t.prefix, iatiidentifier u, transactiondate_isodate d, value_usd v, abs(value_usd) a from t join acts on acts.id=t.iatiidentifier
+    where transactiontype_code='3' and y between 2018 and 2026 and value_usd is not null and org_type in ('21','22','23','24','70','71','72','73','80')), q as (select prefix, quantile_cont(a,.95) p95, median(a) med, count(*) n from k group by 1)
+  select k.* from k join q using(prefix) where a>2e7 and (a>40*p95 or (n<60 and a>200*med))""")
+print("currency slips dropped:"); print(c.sql("select prefix, u, d, round(v/1e6) usd_m from slip order by a desc").df().to_string())
+c.sql("select _link, prefix, u, d, v from slip").pl().write_parquet(OUT / "slips.parquet")
 
 # --- activity-to-activity edges, money running up -> down
 good = "('exact','tidy','prefix','no_prefix')"
@@ -30,7 +37,7 @@ print("tx", save(c, """
  with x as (
   select t.iatiidentifier u, t.reportingorg_ref org, t.prefix, y, transactiondate_isodate d, value_usd v, receiverorg_ref ro, receiverorg_receiveractivityid ra, receiverorg_narrative rn,
      coalesce(receiverorg_ref, receiverorg_receiveractivityid) oref
-  from t where transactiontype_code='3' and y between 2018 and 2026 and value_usd is not null and t.prefix not in (select prefix from bad)),
+  from t where transactiontype_code='3' and y between 2018 and 2026 and value_usd is not null and t.prefix not in (select prefix from bad) and t._link not in (select _link from slip)),
  k as (select distinct me, ref, other_org, kind, target from ref_kind where field='recv'),
  e as (select distinct up, down_org from edges),
  -- fallback: receiver left blank on the transaction, but the activity names an implementing partner

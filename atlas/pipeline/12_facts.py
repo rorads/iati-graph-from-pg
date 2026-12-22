@@ -3,11 +3,12 @@ import json, re, numpy as np, polars as pl
 from common import connect, save, OUT
 c = connect(); F = {}
 countries = {r[0].upper() for r in c.sql("select distinct codename from recipientcountry where codename is not null").pl().rows()}
-def fix(k, n, kind):
+def fix(k, n, kind, pub):
+    if pub: return kind
     m = re.sub(r"comma\b.*", "", (n or "").upper()).strip(); m = re.sub(r"^[A-Z]{2}: ", "", m)
     if kind == "generic" and (any(m == x or m == x.split(" (")[0] for x in countries) or m in ("KOSOVO", "PALESTINIAN TERRITORY", "WEST BANK AND GAZA") or re.match(r"(MINISTRY|MINIST[EÈ]RE|MINISTERIO|REP[UÚ]BLICA|REPUBLIC|GOVERNMENT) (OF|DE|DU|DES)\b", m) or m.endswith("SOVEREIGN")): return "recipient_gov"
     return kind
-L = c.sql("select * from org_labels").pl(); L = L.with_columns(kind=pl.Series([fix(k, n, d) for k, n, d in zip(L["key"], L["name"], L["kind"])])); L.write_parquet(OUT / "org_labels.parquet"); c = connect()
+L = c.sql("select * from org_labels").pl(); L = L.with_columns(kind=pl.Series([fix(k, n, d, p) for k, n, d, p in zip(L["key"], L["name"], L["kind"], L["publishes"])])); L.write_parquet(OUT / "org_labels.parquet"); c = connect()
 # universe: disbursements since 2018 less currency slips (dropped in 06), security assistance, ledger journals, and the
 # World Bank trust-fund feed's copies of projects that are also in the World Bank's own feed
 save(c, """select x.*, l.kind rkind, l.home, l.name rname2, case when cat in ('linked','linked_repaired','linked_back') then 'followed' when cat='publisher_unlinked' then 'unjoined'

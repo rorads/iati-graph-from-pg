@@ -8,7 +8,12 @@ for f in glob.glob(str(OUT / "swarm_orgs/*.json")):
     for x in json.load(open(f))["out"]["items"]: r = rows[x["id"]]; lab[r["key"]] = (x["kind"], x["home"], r["name"])
 OWN = {"10":"donor_gov","11":"donor_gov","15":"donor_gov","21":"intl_ngo","22":"local_civil","23":"local_civil","24":"local_civil","40":"multilateral","60":"foundation","70":"intl_firm","71":"intl_firm","72":"intl_firm","73":"local_firm","80":"research","30":"multilateral","90":"generic"}
 O = {k: (n, t, p) for k, n, t, p in c.sql("select key, name, type, publishes from orgs").pl().rows()}
-L = [(k, n, "foundation" if t == "60" else lab.get(k, (None,))[0] or OWN.get(t), lab.get(k, (0, None))[1], p) for k, (n, t, p) in O.items()]
+def kind_of(k, t, p):
+    k0 = lab.get(k, (None,))[0]
+    if t == "60": return "foundation"
+    if p and t in ("10", "11", "15"): return k0 if k0 in ("recipient_gov", "donor_gov", "multilateral", "research", "intl_ngo") else "donor_gov"  # publishers know what they are
+    return k0 or OWN.get(t)
+L = [(k, n, kind_of(k, t, p), lab.get(k, (0, None))[1], p) for k, (n, t, p) in O.items()]
 pl.DataFrame(L, schema=["key","name","kind","home","publishes"], orient="row").write_parquet(OUT / "org_labels.parquet"); c = connect()
 # security assistance (State -> Department of Defense, and DoD itself) is not aid; journals are not organisations
 F = c.sql(f"""select org a, rkey b, y, sum(v) usd from tx where rkey is not null and rkey not in ('redacted','name:JOURNAL TRANSACTION') and org<>rkey and org<>'US-GOV-7' and rkey<>'US-GOV-7'
