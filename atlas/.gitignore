@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+api/*.sqlite
+api/build/
+infra/.terraform/
+*.zip
