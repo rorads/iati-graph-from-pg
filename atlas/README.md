@@ -30,6 +30,10 @@ Data goes to `~/data/iati` (or `$IATI_DATA`), outside the repo.
 | `12_facts` | Every headline number, in one file |
 | `13_links` | Combines model and judge into a probability, allowing for payments that have no match to find |
 | `14_site` | Writes `site/data/` and the API's SQLite file |
+| `16_dots` | Three layouts of every activity that joins up, for the map at the top of the site (`site/dots/`) |
+| `17_match` | Worked examples for the animation of how a link is found (`site/match/`) |
+
+`film/make.py` records the short film used in the blog post, frame by frame, from the same components.
 
 ## Choices worth knowing
 

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>Film</title><style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1e20;--muted:#63666b;--go:#1f8a68;--fix:#d96b1f;--panel:#fff;--rule:#dcd9d1}@media(prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#dddbd5;--muted:#9a9ca1;--go:#3fa583;--fix:#e08434;--panel:#1f2125;--rule:#3a3c42}}
+body{margin:0;width:540px;height:675px;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);position:relative}
+#c{position:absolute;left:26px;right:20px;top:20px;height:84px}#a{font-size:33px;font-weight:720;letter-spacing:-.02em;line-height:1.1}#b{font-size:19px;color:var(--muted);margin-top:7px}
+.s{position:absolute;left:0;top:104px;width:540px;height:571px}iati-dots{display:block}canvas{width:540px;height:571px}#u{position:absolute;right:20px;bottom:13px;font-size:15px;font-weight:620;color:var(--go)}
+#z{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;gap:20px;background:var(--bg)}#z b{font-size:46px;letter-spacing:-.025em;line-height:1.08}#z span{font-size:33px;font-weight:700;color:var(--bg);background:var(--go);border-radius:99px;padding:15px 34px}#z i{font-style:normal;font-size:20px;color:var(--muted)}
+</style><div class="s" id="d"><iati-dots film style="height:571px"></iati-dots></div><div class="s" id="m" style="opacity:0"><iati-match film></iati-match></div><canvas class="s" id="i"></canvas><div id="c"><div id="a"></div><div id="b"></div></div><div id="u">iati.rorads.com</div><div id="z" style="opacity:0"><b>Follow it yourself</b><span>iati.rorads.com</span><i>Every coloured dot opens a real record</i></div>
+<script type="module" src="/dots/dots.js"></script><script type="module" src="/match/match.js"></script>
+<script type="module">
+const $ = s => document.querySelector(s), clamp = v => Math.max(0, Math.min(1, v)), ease = u => (u = clamp(u), u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2), on = (t, a, d = .6) => ease((t - a) / d);
+const cv = $("#i"), g = cv.getContext("2d"), css = k => getComputedStyle(document.documentElement).getPropertyValue("--" + k).trim(); cv.width = 1080; cv.height = 1142; g.scale(2, 2);
+// --- opening: money passing down a chain, each organisation publishing its own record
+const WHO = ["A government", "A fund manager", "A charity", "A local organisation"], Y = i => 66 + i * 138, X = 96;
+function intro(t) {
+  g.clearRect(0, 0, 540, 571); const go = css("go"), fg = css("fg"), mu = css("muted"), pa = css("panel"), ru = css("rule");
+  for (let i = 0; i < 4; i++) { const o = i ? on(t, .1 + i * .42) : 1; g.globalAlpha = o;
+    if (i) { const p = on(t, .1 + i * .42, .5); g.strokeStyle = ru; g.lineWidth = 4; g.beginPath(); g.moveTo(X, Y(i - 1) + 27); g.lineTo(X, Y(i - 1) + 27 + (138 - 54) * p); g.stroke(); }
+    g.fillStyle = pa; g.strokeStyle = go; g.lineWidth = 4; g.beginPath(); g.arc(X, Y(i), 25, 0, 7); g.fill(); g.stroke(); g.fillStyle = fg; g.font = "640 22px system-ui"; g.textBaseline = "middle"; g.fillText(WHO[i], X + 44, Y(i)); }
+  // the money: gets a little smaller at every hand-off
+  const m = clamp((t - 1.5) / 3.6) * 3; if (t > 1.2) { const k = Math.min(2, Math.floor(m)), f = ease(m - k), y = Y(k) + (Y(k + 1) - Y(k)) * f; g.globalAlpha = on(t, 1.2, .3) * (1 - on(t, 5.4, .4)); g.fillStyle = go; g.beginPath(); g.arc(X, y, 15 - m * 1.8, 0, 7); g.fill(); g.fillStyle = css("bg"); g.font = "720 16px system-ui"; g.textAlign = "center"; g.fillText("$", X, y + 1); g.textAlign = "left"; }
+  // the records
+  for (let i = 0; i < 4; i++) { const o = on(t, 3.0 + i * .45, .5); if (o <= 0) continue; const x = 432, y = Y(i); g.globalAlpha = o; g.save(); g.translate(x, y); g.scale(.7 + .3 * o, .7 + .3 * o); g.fillStyle = pa; g.strokeStyle = mu; g.lineWidth = 2.5; g.beginPath(); g.roundRect(-24, -31, 48, 62, 6); g.fill(); g.stroke(); g.strokeStyle = ru; g.lineWidth = 4; g.beginPath(); for (const [q, w] of [[-15, 26], [-3, 30], [9, 20]]) { g.moveTo(-14, q); g.lineTo(-14 + w * .9, q); } g.stroke(); g.restore(); }
+  // the links between them
+  for (let i = 0; i < 3; i++) { const p = on(t, 5.9 + i * .45, .5); if (p <= 0) continue; g.globalAlpha = 1; g.strokeStyle = go; g.lineWidth = 4.5; g.beginPath(); g.moveTo(432, Y(i) + 34); g.lineTo(432, Y(i) + 34 + 70 * p); g.stroke(); }
+  g.globalAlpha = 1;
+}
+const [EAGER, TESCEA] = [window.IDS.EAGER, window.IDS.TESCEA]; let v, M;
+const R = 1.42, MATCH = 36.6;   // the matching scene runs its own clock, a bit quicker than on the page
+const CUES = [
+  [0, "Aid money changes hands", "Often several times before it's spent"],
+  [2.8, "Everyone publishes their part", "In one open format, called IATI"],
+  [5.7, "So you should be able to follow it", "From the first record to the last"],
+  [8.6, "Here's all of it", "892,739 activities. Each dot is about 900"],
+  [11.9, "Only 2% join up", "One dot per activity, grouped by publisher", () => v.morph("publisher", 2000)],
+  [16.3, "Every link, drawn", "Nobody had declared the orange ones", () => v.morph("network", 2000)],
+  [20.2, "When it works, it's lovely", "UK aid for girls in Sierra Leone", () => v.openAct(EAGER, true, 1300)],
+  [23.8, "Another one, end to end", "UK aid for university teaching in East Africa", () => v.openAct(TESCEA, true, 1500)],
+  [27.4, "Each ring is one more hand-off", "With the funders in the middle", () => { v.clear(false); v.fly({ ...v.home() }, 900); }], [28.35, null, null, () => v.morph("rings", 1900)],
+  [31.6, "Start at the edge…", "Concern Worldwide, five hand-offs out", () => { const p = v.LAY.rings.p; v.openAct(EAGER, false); v.fly({ x: p[2 * EAGER], y: p[2 * EAGER + 1], k: 11 }, 1200); }],
+  [33.6, "…and follow it back", "Through six organisations, to the UK government", () => v.openAct(EAGER, true, 1500)],
+  [MATCH, "What about the missing links?", "This payment doesn't say where it went"],
+  [MATCH + 2.5 / R, "A model draws up a shortlist", "It scores every record that names the funder", () => { v.clear(false); v.jump(); }],
+  [MATCH + 8.3 / R, "Claude Haiku reads both", "Looking for signs they're the same project"],
+  [MATCH + 14.9 / R, "And joins them up", "1,620 times, for payments nobody had linked"],
+  [50.2, "Even so, 98% goes cold", "That's $1.8 trillion, and you can follow 2% of it", () => { v.by("money"); v.morph("grid", 1900); }]];
+const END = 57.2; let last = -1;
+const fade = (n, o) => { n.style.opacity = o; n.style.visibility = o > .005 ? "" : "hidden"; };
+window.film = { END, ready: async () => { v = $("iati-dots").viz; M = $("iati-match"); if (!v || !M?.data) return false; await v.text(); const s = document.createElement("style"); s.textContent = "#bar,.key,#fs,#z,#home,#card,#go{display:none!important}#app{height:100%!important;min-height:0!important}#stage{border:0!important;border-radius:0!important}"; $("iati-dots").shadowRoot.append(s); return true; },
+  tick(t) {
+    const q = CUES.findLastIndex(c => t + 1e-6 >= c[0]); for (let i = last + 1; i <= q; i++) CUES[i][3]?.(); last = q;
+    let k = q; while (CUES[k][1] == null) k--; const c = CUES[k], n = CUES.slice(k + 1).find(x => x[1]), o = on(t, c[0], .4) * (1 - (n ? on(t, n[0] - .25, .25) : 0)); $("#a").textContent = c[1]; $("#b").textContent = c[2]; $("#c").style.opacity = k ? o : 1 - on(t, 2.55, .25); $("#c").style.transform = `translateY(${k ? (1 - on(t, c[0], .4)) * 6 : 0}px)`;
+    if (t < 9.6) intro(t); fade($("#i"), 1 - on(t, 8.3, .7)); const inM = on(t, MATCH - .1, .5) * (1 - on(t, 49.6, .4)); fade($("#m"), inM); fade($("#d"), on(t, 8.6, .8) * (1 - inM) * (1 - on(t, 53.7, .5))); if (t > MATCH - .2 && t < 50.1) M.render(Math.max(0, (t - MATCH) * R));
+    const z = on(t, 53.9, .7); fade($("#z"), z); $("#z").style.transform = `scale(${.96 + .04 * z})`; fade($("#u"), 1 - z); } };
+</script></html>
