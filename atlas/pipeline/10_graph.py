@@ -22,6 +22,12 @@ ev = {(u, d): (bool(m), bool(a) and bool(b), float(v or 0), u < d) for u, d, m, 
 ty = dict(c.sql("select org, mode(org_type) from acts where org is not null group by 1").pl().rows())
 # charities, firms and universities "funding" a government or foundation are fields filled in backwards
 backward = {k for k in ev if ty.get(org[ids[k[1]]]) in ("10", "60") and ty.get(org[ids[k[0]]]) in ("21","22","23","24","70","71","72","73","80")}
+# likewise a charity or university which, on its own word alone, "pays" an organisation that in fact pays it: some record
+# the grant they received and tag the fund manager as the receiver
+pays_ = {(org[ids[u]], org[ids[d]]) for u, d in ev}
+alone = {(u, d) for u, d, a, b in zip(U, Dn, E["said_up"], E["said_down"]) if a and not b}
+backward |= {(u, d) for (u, d) in alone if org[ids[u]] != org[ids[d]] and (org[ids[d]], org[ids[u]]) in pays_
+             and ty.get(org[ids[u]]) in ("21","22","23","24","80") and ty.get(org[ids[d]]) in ("70","71","72","73","10","15","60","40")}
 R["backward_edges"] = len(backward); print("backwards links dropped:", len(backward))
 ev = {k: v for k, v in ev.items() if k not in backward}
 keep = [k for k in ev if not ((k[1], k[0]) in ev and ev[(k[1], k[0])] > ev[k])]
@@ -56,4 +62,5 @@ src = np.array([trail[v][0] if v in trail else v for v in range(D.vcount())])
 o3 = {h: collections.Counter(nm.get(corg[src[v]], corg[src[v]]) for v in range(D.vcount()) if best[v] >= h) for h in (1, 2, 3, 4)}
 for h in (2, 3, 4): print("depth >=", h, sum(o3[h].values()), o3[h].most_common(6))
 S = json.loads((OUT / "graph_stats.json").read_text()); S["origins"] = {h: v.most_common(12) for h, v in o3.items()}; (OUT / "graph_stats.json").write_text(json.dumps(S, indent=1))
+json.dump({"kept": [[ids[e.source], ids[e.target]] for e in D.es], "backward": [[ids[u], ids[d]] for u, d in sorted(backward)]}, open(OUT / "clean_edges.json", "w"))
 pl.DataFrame({"id": ids, "hops": best, "source": [ids[s] for s in src]}).write_parquet(OUT / "depth.parquet")

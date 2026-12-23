@@ -7,15 +7,21 @@
 <link rel="canonical" href="https://iati.rorads.com/">
 <meta property="og:title" content="Where the trail goes cold"><meta property="og:description" content="Following $1.8 trillion of aid payments, one hand-off at a time."><meta property="og:type" content="website"><meta property="og:url" content="https://iati.rorads.com/"><meta property="og:image" content="https://iati.rorads.com/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f8a68'/%3E%3Cg fill='white'%3E%3Ccircle cx='7' cy='16' r='3.4'/%3E%3Ccircle cx='15.5' cy='16' r='2.6' opacity='.8'/%3E%3Ccircle cx='22' cy='16' r='1.8' opacity='.55'/%3E%3Ccircle cx='27' cy='16' r='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css"><script type="module" src="js/main.js"></script>
+<link rel="stylesheet" href="css/style.css"><script type="module" src="dots/dots.js"></script><script type="module" src="match/match.js"></script><script type="module" src="js/main.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="#top">Where the trail goes cold</a>
-<nav aria-label="Sections"><a href="#trace">Trace one</a><a href="#links">Missing links</a><a href="#shock">Who depends on whom</a><a href="#funders">Funders</a><a href="#method">Method and data</a></nav></div></header>
+<nav aria-label="Sections"><a href="#stops">Where it stops</a><a href="#trace">Trace one</a><a href="#links">Missing links</a><a href="#shock">Who depends on whom</a><a href="#funders">Funders</a><a href="#method">Method and data</a></nav></div></header>
 <main id="top">
 <section class="first"><div class="wrap">
 <h1>Where the trail goes cold</h1>
-<p class="lede">Governments, UN agencies and charities publish what they do with aid money in one shared open format, <a href="https://iatistandard.org/">IATI</a>. One of its promises is that you can follow a payment from the funder to the people doing the work. I took every outgoing payment published since 2018 and tried.</p>
+<p class="lede">Governments, UN agencies and charities publish what they do with aid money in one shared open format, <a href="https://iatistandard.org/">IATI</a>. One of its promises is that you can follow a payment from the funder to the people doing the work. I took all of it and tried. Most of it doesn't join up. Here is the part that does.</p>
+<iati-dots><p>An interactive map of the 17,768 activities that join up with another organisation's. It needs JavaScript.</p></iati-dots>
+</div></section>
+
+<section id="stops"><div class="wrap">
+<h2>Where the money stops</h2>
+<p>The map counts activities. This counts dollars: every outgoing payment published since 2018, sorted by the first thing that stops you following it.</p>
 <div class="controls"><label for="who">Whose money?<select id="who"></select></label></div>
 <div id="gates"><canvas aria-hidden="true"></canvas>
 <div class="gate"><div class="q"><span id="g-title">All of it</span><small>1,000 dots, each a thousandth of the money</small></div><div class="pile" data-pile="all"></div><div class="v"><b id="g-total"></b><span>paid out, 2018 to 2026</span></div></div>
@@ -35,7 +41,7 @@
 <ol class="relay" id="relay-list"></ol>
 <p>Trails this long are rare. Out of 892,739 published activities, this is how many sit each number of hand-offs from the first known funder, counting only moves to a new organisation:</p>
 <div class="bars" id="hops"></div>
-<p>Only 33 activities are four or more hand-offs deep. Of those, 24 start with the UK and 7 with the Netherlands, two governments that ask the organisations they fund to publish IATI data as well (<a href="https://www.gov.uk/government/publications/fcdo-iati-guidelines">UK</a>, <a href="https://www.government.nl/documents/publications/2015/12/01/open-data-and-development-cooperation">Netherlands</a>).</p>
+<p>Only 33 activities are four or more hand-offs deep. Every one starts with the UK (26) or the Netherlands (7), two governments that ask the organisations they fund to publish IATI data as well (<a href="https://www.gov.uk/government/publications/fcdo-iati-guidelines">UK</a>, <a href="https://www.government.nl/documents/publications/2015/12/01/open-data-and-development-cooperation">Netherlands</a>).</p>
 </div></section>
 
 <section id="trace"><div class="wrap">
@@ -59,9 +65,11 @@
 <section id="links"><div class="wrap">
 <h2>Can a model find the missing links?</h2>
 <p>Some of them. I trained a model on payments where the link was declared, then asked it to pick the matching record for payments where it wasn't. For organisations it had never seen, it chose correctly 85% of the time. Going by the most similar title alone gets 47%.</p>
-<p>That number flatters it. In the exam there is always a right answer. In real life I estimate that only one unlinked payment in eight has a matching record to find, so a model that never says "none of these" will happily invent the rest.</p>
+<p>Then Claude Haiku, a small and quick language model, reads both records and gives a second opinion. Here are three real ones:</p>
+<iati-match><p>An animation of how a missing link is found. It needs JavaScript.</p></iati-match>
+<p>That 85% flatters the model. In the exam there is always a right answer. In real life I estimate that only one unlinked payment in eight has a matching record to find, so a model that never says "none of these" will happily invent the rest.</p>
 <div class="chart" id="curve"></div>
-<p>So I tested it with the right answers taken away, and had Claude Haiku read both records as a second opinion. What survives is <b>1,620 links nobody declared, worth $7.8 billion</b>, each with roughly an 85% chance of being right. Eight of them:</p>
+<p>So I tested it with the right answers taken away, and used that to work out how far to trust the model and Haiku together. What survives is <b>1,620 links nobody declared, worth $7.8 billion</b>, each with roughly an 85% chance of being right. Eight of them:</p>
 <div class="cards" id="excards"></div>
 <p>That would lift the followable share from 1.7% to 2.2%. For most of the money, the matching record either isn't published or doesn't name its funder, and no amount of cleverness will join it. <a href="data/predicted_links.csv" download>Download the predicted links</a> (CSV, with probabilities).</p>
 </div></section>
