@@ -302,8 +302,48 @@ resource "aws_route53_record" "site" {
   }
 }
 
+# --- GitHub Actions deploy role (OIDC, no stored keys) -----------------------------
+# Lets pushes to main update the site's files (.github/workflows/deploy-atlas.yml). It can't touch the Lambda or any of
+# the infrastructure: those still need `terraform apply`. The OIDC provider itself belongs to rorads.github.io/infra/prod.
+
+data "aws_iam_openid_connect_provider" "github" {
+  url = "https://token.actions.githubusercontent.com"
+}
+
+resource "aws_iam_role" "deploy" {
+  name                 = "iati-trail-atlas-deploy"
+  description          = "GitHub Actions on rorads/iati-graph-from-pg@main updates the files of iati.rorads.com"
+  max_session_duration = 3600
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Action    = "sts:AssumeRoleWithWebIdentity"
+      Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }
+      Condition = { StringEquals = {
+        "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+        "token.actions.githubusercontent.com:sub" = "repo:rorads/iati-graph-from-pg:ref:refs/heads/main"
+      } }
+    }]
+  })
+}
+
+resource "aws_iam_role_policy" "deploy" {
+  name = "deploy-site"
+  role = aws_iam_role.deploy.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      { Effect = "Allow", Action = ["s3:ListBucket"], Resource = aws_s3_bucket.site.arn },
+      { Effect = "Allow", Action = ["s3:PutObject", "s3:DeleteObject", "s3:GetObject"], Resource = "${aws_s3_bucket.site.arn}/*" },
+      { Effect = "Allow", Action = ["cloudfront:CreateInvalidation"], Resource = aws_cloudfront_distribution.site.arn },
+    ]
+  })
+}
+
 # --- Outputs -----------------------------------------------------------------------
 
 output "bucket" { value = aws_s3_bucket.site.id }
 output "distribution_id" { value = aws_cloudfront_distribution.site.id }
 output "url" { value = "https://${local.hostname}/" }
+output "deploy_role" { value = aws_iam_role.deploy.arn }

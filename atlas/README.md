@@ -54,5 +54,11 @@ Data goes to `~/data/iati` (or `$IATI_DATA`), outside the repo.
 Static files on S3 and CloudFront, plus one Lambda for search and tracing that carries its own SQLite file (`infra/`).
 Nothing runs when nobody is looking. The Lambda and bucket only answer CloudFront.
 
+**The pages** (`site/`) deploy themselves: a push to `main` that changes them runs `.github/workflows/deploy-atlas.yml`, which
+signs in to AWS through GitHub's OIDC, with no stored keys. `infra/deploy.sh` does the same by hand.
+
+**The search and trace API, and the infrastructure,** need an AWS sign-in on Rory's Mac. Do this after rebuilding the data,
+because `api/trace.sqlite` isn't in git:
+
+    aws login --profile hub
     infra/build-api.sh && terraform -chdir=infra init && terraform -chdir=infra apply
-    infra/deploy.sh

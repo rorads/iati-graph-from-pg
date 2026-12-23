@@ -1,0 +1,44 @@
+name: Deploy iati.rorads.com
+
+# Publishes atlas/site to S3 + CloudFront. AWS access is via GitHub OIDC: the role only trusts pushes to main on this
+# repo (no `environment:` on the job, or the token's subject claim changes), and may only write this one site.
+# Repo variables: AWS_DEPLOY_ROLE, SITE_BUCKET, CF_DISTRIBUTION_ID (terraform output in atlas/infra).
+# The trace API and the infrastructure are not deployed from here: see atlas/README.md.
+
+on:
+  push:
+    branches: [main]
+    paths: ["atlas/site/**", ".github/workflows/deploy-atlas.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-atlas
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned by commit
+
+      - name: AWS credentials
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4, pinned by commit
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
+          aws-region: eu-west-2
+
+      - name: Upload
+        run: |
+          aws s3 sync atlas/site/ "s3://${{ vars.SITE_BUCKET }}/" --delete --exclude index.html \
+            --cache-control "public, max-age=300" --only-show-errors
+          aws s3 cp atlas/site/index.html "s3://${{ vars.SITE_BUCKET }}/index.html" --cache-control "no-cache" --only-show-errors
+
+      - name: Invalidate CloudFront
+        run: |
+          aws cloudfront create-invalidation --distribution-id "${{ vars.CF_DISTRIBUTION_ID }}" \
+            --paths "/*" --query 'Invalidation.Id' --output text
