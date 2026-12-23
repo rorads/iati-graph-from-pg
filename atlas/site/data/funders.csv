@@ -31,7 +31,7 @@ FI-3,Ministry for Foreign Affairs of Finland,donor_gov,10032430492.777,,,29.322,
 XM-DAC-5-7,Germany - Federal Foreign Office,donor_gov,9598857251.836,0.513,0.79,64.387,13.125,18.858,3.117,,,0.053
 XM-DAC-41108,International Fund for Agricultural Development,multilateral,8617456665.63,,,,,,100.0,,,
 XI-BRIDGE-6385676864,Global Environment Facility,multilateral,8567976449.0,,,10.718,4.248,85.034,,,,0.411
-XM-OCHA-CBPF,United Nations Office for the Coordination of Humanitarian Affairs,multilateral,8138436488.58,2.102,4.815,41.548,8.283,48.068,,,,10.977
+XM-OCHA-CBPF,UN country funds (OCHA),multilateral,8138436488.58,2.102,4.815,41.548,8.283,48.068,,,,10.977
 XM-DAC-46007,Banco Centroamericano de Integración Económica,multilateral,7915015753.02,,,,9.988,90.012,,,,1.734
 XM-DAC-2-10,Belgium,donor_gov,7401356464.664,19.533,20.979,73.576,4.192,2.699,,,,1.106
 XM-DAC-576,UAE Ministry of Foreign Affairs,donor_gov,6828992882.79,,,6.325,59.777,33.373,,,0.526,3.199
@@ -41,7 +41,7 @@ XM-DAC-41122,UNICEF,multilateral,6527080949.24,0.035,0.462,7.497,92.431,0.038,0.
 GB-COH-03877777,British International Investment plc,donor_gov,5970691917.49,,,4.187,0.867,94.946,,,,84.931
 XM-DAC-6-4,AICS - Italian Agency for Cooperation and Development,donor_gov,5905375004.828,2.715,5.446,47.145,29.899,8.278,0.403,,11.559,
 XM-OCHA-HPC6770,King Salman Humanitarian Aid and Relief Centre,donor_gov,5510961722.173,0.181,0.493,36.618,3.628,46.894,12.207,,0.471,6.439
-XM-OCHA-CERF,UNOCHA - Central Emergency Response Fund (CERF),multilateral,4423928573.47,19.764,19.812,79.992,0.244,,,,,
+XM-OCHA-CERF,UN emergency fund (CERF),multilateral,4423928573.47,19.764,19.812,79.992,0.244,,,,,
 GB-GOV-10,UK - Department of Health and Social Care (DHSC),donor_gov,3554074386.303,17.119,34.65,32.286,50.498,0.253,,,-0.157,0.226
 US-GOV-10,Peace Corps,donor_gov,3496699131.0,,,,,,,,100.0,
 XM-DAC-918-3,European Investment Bank,multilateral,3354668937.367,,,,100.0,,,,,
@@ -80,15 +80,15 @@ NL-KVK-27378529,Netherlands Enterprise Agency,donor_gov,489357530.39,0.418,1.256
 NL-KVK-40409352,The Netherlands Red Cross,intl_ngo,483794342.531,-0.023,-0.336,6.896,67.902,24.235,,,0.991,25.772
 GB-CHC-1062638,Disasters Emergency Committee,intl_ngo,480073186.292,31.249,34.472,59.401,9.351,,,,,
 US-GOV-17,Department of Labor,donor_gov,463972610.0,,,46.412,15.079,38.418,,0.091,,
-NL-KVK-72849770,Stichting Beheer Subsidiegelden DRA,foundation,426899723.72,96.428,99.658,0.331,3.212,,,,0.03,
+NL-KVK-72849770,Dutch Relief Alliance fund,foundation,426899723.72,96.428,99.658,0.331,3.212,,,,0.03,
 GB-CHC-202918,Oxfam GB,intl_ngo,420388941.907,,,,,100.0,,,,
 XM-DAC-46009,Caribbean Development Bank,multilateral,420322668.43,,,,,,100.0,,,
-GB-COH-03580586-GEC,Girls' Education Challenge - Fund Manager PwC,intl_firm,408808739.793,76.338,82.77,15.892,7.771,,,,,2.023
+GB-COH-03580586-GEC,Girls' Education Challenge,intl_firm,408808739.793,76.338,82.77,15.892,7.771,,,,,2.023
 NL-KVK-61172863,Stichting fondsbeheer DGGF lokaal MKB,foundation,407424304.75,,,,,19.852,80.148,,,1.017
 GB-CHC-207544,Sightsavers,intl_ngo,349760266.569,4.011,14.246,24.143,10.807,61.04,,,,1.854
 GB-COH-04105827,MannionDanniels,intl_firm,340480894.549,62.088,87.921,8.53,1.528,27.854,,,,2.292
 XM-DAC-41302,International Labour Organization (ILO),multilateral,335855391.71,,,18.685,2.919,63.925,14.471,,,2.833
-US-EIN-13-5660870,International Rescue Committee Inc.,intl_ngo,329178328.482,58.016,79.031,15.393,2.311,19.932,3.078,,1.271,2.361
+US-EIN-13-5660870,International Rescue Committee,intl_ngo,329178328.482,58.016,79.031,15.393,2.311,19.932,3.078,,1.271,2.361
 NL-KVK-27302841,Stichting SHO - Giro555,intl_ngo,323010728.183,50.661,51.799,47.142,,,,,2.197,0.311
 NL-KVK-41177385,Tearfund Nederland,intl_ngo,309540753.917,13.615,18.623,59.493,19.37,7.523,,,,0.261
 NL-KVK-41193594,Rutgers,intl_ngo,302949242.383,25.822,87.109,3.821,3.329,0.134,0.116,,66.778,18.393

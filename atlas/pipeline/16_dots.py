@@ -1,11 +1,11 @@
-"""Data for the zoomable dots (viz/): every activity that joins up with another organisation's, declared or predicted,
+"""Data for the zoomable dots (site/dots/): every activity that joins up with another organisation's, declared or predicted,
 with three precomputed layouts: grouped by publisher, as a network, and as rings of hand-offs.
 
-Writes viz/data/core.json (positions, links, publishers; needed at once) and viz/data/text.json (titles; fetched later).
+Writes site/dots/data/core.json (positions, links, publishers; needed at once) and site/dots/data/text.json (titles; fetched later).
 """
 import json, math, pathlib, base64, collections, importlib.util, re, numpy as np, polars as pl, igraph as ig
 from common import connect, OUT
-c = connect(); rng = np.random.default_rng(3); V = pathlib.Path(__file__).parents[1] / "viz/data"; V.mkdir(parents=True, exist_ok=True)
+c = connect(); rng = np.random.default_rng(3); V = pathlib.Path(__file__).parents[1] / "site/dots/data"; V.mkdir(parents=True, exist_ok=True)
 src = open(pathlib.Path(__file__).parent / "14_site.py").read(); ns = {"re": re}; exec(src[src.index("SHORT = {"):src.index("lab = {k:")], ns); SHORT, en = ns["SHORT"], ns["en"]
 F = json.loads((OUT / "facts.json").read_text())
 ML = pl.read_parquet(OUT / "links_scored.parquet").filter(pl.col("p") >= .8).select("u", "d", "usd", "p")
@@ -15,7 +15,18 @@ name = {k: SHORT.get(k) or en(n) for k, n in c.sql("select key, name from orgs")
 cc = {i: ",".join(sorted(x)[:4]) for i, x in c.sql("select id, cc from act_cc").pl().rows()}
 decl = set(E.filter(pl.col("cross_org"))["up"]) | set(E.filter(pl.col("cross_org"))["down"]); mod = (set(ML["u"]) | set(ML["d"])) - decl
 ids = sorted(i for i in decl | mod if i in A); ix = {i: k for k, i in enumerate(ids)}; n = len(ids); org = [A[i][1] or "?" for i in ids]
-L = [(ix[u], ix[d], 1 if x else 0, v or 0, 0) for u, d, v, x, a, b in E.rows() if u in ix and d in ix]           # kind 1 declared, 0 same publisher
+# Links as cleaned for the depth count in 10_graph.py: ones filled in backwards are turned round, and links that only make
+# loops are left out unless an activity would otherwise have none, so a trail shows who funded whom and not its cousins.
+CE = json.loads((OUT / "clean_edges.json").read_text()); kept, back = {tuple(e) for e in CE["kept"]}, {tuple(e) for e in CE["backward"]}
+ER = {(u, d): (v or 0, 1 if x else 0) for u, d, v, x, a, b in E.rows() if u in ix and d in ix}; use = {}
+for (u, d), q in ER.items():
+    if (u, d) in kept: use[(u, d)] = q
+for (u, d), q in ER.items():
+    if (u, d) in back and (d, u) not in use and (u, d) not in use: use[(d, u)] = q
+linked = {i for e in use for i in e}
+for (u, d), q in ER.items():
+    if (u, d) not in use and (d, u) not in use and (u not in linked or d not in linked): use[(u, d)] = q; linked |= {u, d}
+L = [(ix[u], ix[d], k, v, 0) for (u, d), (v, k) in sorted(use.items())]           # kind 1 declared, 0 same publisher
 have = {(a, b) for a, b, *_ in L}; L += [(ix[u], ix[d], 2, v, p) for u, d, v, p in ML.rows() if (ix[u], ix[d]) not in have]    # 2 predicted
 print(n, "activities;", collections.Counter(l[2] for l in L), "links")
 
@@ -87,7 +98,7 @@ for _ in range(3):  # activities that only the model links sit one step beyond w
     for k, i in enumerate(ids):
         if i in mod and k in par: h[k] = h[par[k]] + 1; root[k] = root[par[k]]
 ro = [A[r][1] if isinstance(r, str) and r in A else org[k] for k, r in enumerate(root)]; ro = [x or "?" for x in ro]
-cnt = collections.Counter(ro); W = [o for o, _ in cnt.most_common()]; share = np.array([cnt[o] for o in W], float); gap = .012; ang = share / share.sum() * (2 * math.pi - gap * 14); st = {}; t = -math.pi / 2
+cnt = collections.Counter(ro); W = [o for o, _ in cnt.most_common()]; share = np.array([cnt[o] for o in W], float); gap = .012; NOTCH = .44; ang = share / share.sum() * (2 * math.pi - NOTCH - gap * 14); st = {}; t = -math.pi / 2 + NOTCH / 2  # a notch at the top keeps the ring labels off the dots
 for j, o in enumerate(W): st[o] = (t, ang[j]); t += ang[j] + (gap if j < 14 else 0)
 band = [int((h == q).sum()) for q in range(h.max() + 1)]; print("rings", band); X3 = np.zeros((n, 2)); r0 = 14.0; bands = []
 for q, m in enumerate(band):
@@ -104,6 +115,10 @@ P1, s1, _ = q16(X1); mid1 = (X1.max(0) + X1.min(0)) / 2; P2, s2, _ = q16(X2); P3
 b64 = lambda a, t: base64.b64encode(np.asarray(a, t).tobytes()).decode(); oi = {o: q for q, o in enumerate(OL)}
 yr = lambda d: d[:4] if d and d[:4].isdigit() else ""
 wed = [[name.get(o, o), round(st[o][0] + st[o][1] / 2, 3), round(st[o][1], 3), cnt[o]] for o in W[:14]]
+W14 = {o: q for q, o in enumerate(W[:60])}; roots = [name.get(o, o) for o in W[:60]]
+FEAT = [("IE-CHY-20009090-BG186", "Five hand-offs, Sierra Leone"), ("UG-NGB-0498-GECT-6595", "Girls' school, Uganda"), ("GB-CHC-202918-BGDC61", "Two funders, Rohingya response"), ("GB-CHC-285776-ZIM522", "Clean water, Zimbabwe"),
+  ("KE-NCB-OP.218/051/2008/095/5572-TESCEA", "University teaching, East Africa"), ("US-EIN-13-5660870-SV608", "Last step found by the model, DR Congo"), ("US-EIN-13-2702768-P3255", "Undeclared, Zambia")]
+feat = [[ix[i], t] for i, t in FEAT]
 tot_state = {"declared": len(decl & set(ids)), "model": len(mod & set(ids))}; inh = len((set(E["up"]) | set(E["down"])) & set(A)) - len(decl & set(ids)) - len((mod & (set(E["up"]) | set(E["down"]))))
 # who makes up the grey dots
 none = c.sql("select org, count(*) n from acts group by 1 order by 2 desc limit 200").pl().rows(); joined = collections.Counter(org); grey = sorted(((k, m - joined.get(k, 0)) for k, m in none if k), key=lambda t: -t[1])[:14]
@@ -111,7 +126,7 @@ core = dict(n=n, total=F["n_activities"], usd=F["tx_usd"], states=tot_state, inh
   org=b64([oi[o] for o in org], "<u2"), model=b64([i in mod for i in ids], "u1"), hop=b64(h, "u1"), pos=dict(publisher=[P1, s1], network=[P2, s2], rings=[P3, s3]),
   orgs=[[name.get(o, o), o, len(bo[o]), *[round(float(z), 2) for z in C[q] - mid1], round(float(rad[q]), 2)] for q, o in enumerate(OL)],
   links=dict(a=b64([l[0] for l in L], "<u2"), b=b64([l[1] for l in L], "<u2"), k=b64([l[2] for l in L], "u1"), usd=[round(l[3] / 1e5) / 10 for l in L], p=[round(l[4], 2) for l in L if l[2] == 2]),
-  bands=[[round(a, 2), round(b, 2), m] for (a, b), m in zip(bands, band)], wedges=wed, grey=[[name.get(k, k), k, m] for k, m in grey], islands=[len(comp), max(map(len, comp)), len(c0), max(c0)])
+  roots=roots, bands=[[round(a, 2), round(b, 2), m] for (a, b), m in zip(bands, band)], wedges=wed, notch=NOTCH, root=b64([W14.get(o, 255) for o in ro], "u1"), featured=feat, grey=[[name.get(k, k), k, m] for k, m in grey], islands=[len(comp), max(map(len, comp)), len(c0), max(c0)])
 (V / "core.json").write_text(json.dumps(core, separators=(",", ":")))
 (V / "text.json").write_text(json.dumps(dict(id=ids, t=[(lambda t: t if len(t) <= 90 else t[:88].rstrip() + "…")(en(A[i][2])) for i in ids], y=[(yr(A[i][3]) + "–" + yr(A[i][4])).strip("–") for i in ids], c=[cc.get(i, "") for i in ids]), ensure_ascii=False, separators=(",", ":")))
 import gzip

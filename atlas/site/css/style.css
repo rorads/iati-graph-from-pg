@@ -76,3 +76,4 @@ th button{background:none;border:0;padding:.3rem 0;font-weight:600;cursor:pointe
 ul.plain{padding-left:1.1rem;max-width:44rem}ul.plain li{margin:.35rem 0}
 footer{border-top:1px solid var(--rule);font:.88rem/1.5 var(--sans);color:var(--muted);padding-block:1.6rem;margin-top:2rem}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+iati-dots{display:block;margin:1.4rem 0 0;min-height:30rem}
