@@ -1,5 +1,7 @@
 # IATI Graph from Postgres Dump
 
+Write-ups: [IATI Traceability, Upgraded: Graph Database + MCP](https://rorads.com/writing/revising-the-iati-traceability-problem/) and, for `atlas/`, [Where the trail goes cold](https://rorads.com/writing/where-the-trail-goes-cold/).
+
 This project sets up a PostgreSQL and Neo4j database using Docker Compose and processes IATI (International Aid Transparency Initiative) data into a graph database for relational analysis.
 
 ![large fcdo participation network](./docs/graph.svg)
