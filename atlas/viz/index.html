@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Every activity that joins up</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--panel:#fff;--fg:#1d1e20;--muted:#63666b;--rule:#e4e1da;--accent:#2c6e5a;--soft:#e3efe9;--go:#1f8a68;--fix:#d96b1f;--g1:#b9bab6;--g2:#d9d8d2;--line:#1f8a68;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--panel:#1f2125;--fg:#dddbd5;--muted:#9a9ca1;--rule:#34363c;--accent:#7cc4ab;--soft:#1f2d28;--go:#3fa583;--fix:#e08434;--g1:#5c5e63;--g2:#36383d;--line:#3fa583}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--sans);display:flex;flex-direction:column;overflow:hidden}
+#top{padding:.2rem .1rem .5rem;display:grid;gap:.45rem}#cap{margin:0;font-size:.95rem;line-height:1.4;min-height:2.8em;max-width:46rem}#cap b{font-weight:660}
+.row{display:flex;flex-wrap:wrap;gap:.45rem .6rem;align-items:center}.seg{display:inline-flex;border:1px solid var(--rule);border-radius:9px;overflow:hidden;background:var(--panel)}
+button,select{font:inherit;color:inherit}.seg button{border:0;background:none;padding:.5rem .75rem;min-height:40px;cursor:pointer;border-right:1px solid var(--rule)}.seg button:last-child{border:0}.seg button[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:600}
+select{border:1px solid var(--rule);background:var(--panel);border-radius:9px;min-height:40px;padding:.3rem .5rem;max-width:13rem;font-size:16px}@media (max-width:30rem){#cap{font-size:.9rem}.seg button{padding:.45rem .6rem;font-size:.9rem}select{flex:1;min-width:9.5rem}}
+label.ck{display:inline-flex;gap:.4rem;align-items:center;min-height:40px;font-size:.88rem;color:var(--muted);cursor:pointer}input[type=checkbox]{width:18px;height:18px;accent-color:var(--fix);margin:0}
+#stage{position:relative;flex:1;min-height:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--bg)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline-offset:-3px;cursor:pointer}
+#z{position:absolute;right:.6rem;top:.6rem;display:grid;gap:.35rem}#z button{width:42px;height:42px;border-radius:10px;border:1px solid var(--rule);background:var(--panel);font-size:1.25rem;line-height:1;cursor:pointer}#z button[hidden]{display:none}
+#home{position:absolute;left:.6rem;top:.6rem;border:1px solid var(--rule);border-radius:10px;background:var(--panel);padding:.5rem .8rem;min-height:42px;cursor:pointer;font-weight:600}
+#go{position:absolute;left:50%;bottom:1rem;transform:translateX(-50%);background:var(--accent);color:var(--bg);border:0;border-radius:99px;padding:.75rem 1.3rem;font-weight:650;min-height:46px;cursor:pointer;white-space:nowrap;box-shadow:0 3px 14px rgb(0 0 0/.18)}
+#card{position:absolute;left:.6rem;right:.6rem;bottom:.6rem;max-width:25rem;max-height:52%;overflow:auto;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8rem .9rem;box-shadow:0 4px 22px rgb(0 0 0/.16);overscroll-behavior:contain}
+#card h2{font-size:1rem;margin:0 2rem .15rem 0;line-height:1.3}#card p{margin:0 0 .5rem;font-size:.9rem}#card .m{color:var(--muted);font-size:.83rem}#card a.b{display:inline-block;background:var(--accent);color:var(--bg);text-decoration:none;border-radius:8px;padding:.45rem .8rem;font-weight:600;font-size:.9rem;margin:.1rem 0 .5rem}
+#card button.t{border:1px solid var(--rule);background:none;border-radius:8px;padding:.42rem .75rem;font-weight:600;font-size:.9rem;margin:.1rem 0 .5rem .5rem;cursor:pointer}#card .x{position:absolute;right:.4rem;top:.4rem;border:0;background:none;width:38px;height:38px;font-size:1.2rem;cursor:pointer;color:var(--muted)}#card h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:.5rem 0 .2rem}
+#card ul{list-style:none;margin:0;padding:0}#card li button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--rule);background:none;padding:.45rem 0;cursor:pointer;font-size:.87rem;line-height:1.35}#card li small{color:var(--muted);display:block}
+#card a{color:var(--accent)}.key{display:flex;flex-wrap:wrap;gap:.15rem 1rem;font-size:.82rem;color:var(--muted);padding:.45rem .1rem 0;min-height:2.6em}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.35rem}
+[hidden]{display:none!important}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style></head><body>
+<div id="top"><p id="cap" role="status">Loading…</p><div class="row"><div class="seg" id="tabs" role="group" aria-label="View"></div><div class="seg" id="unit" role="group" aria-label="Count by"></div><select id="pub" aria-label="Find a publisher"><option value="">Find a publisher…</option></select><label class="ck" id="mlw"><input type="checkbox" id="ml" checked><span>Model’s links</span></label></div></div>
+<div id="stage"><canvas tabindex="0" aria-label="Map of activities. Use the publisher list to jump to one."></canvas><button id="home" hidden>← Whole view</button><div id="z"><button aria-label="Zoom in" data-z="1.8">+</button><button aria-label="Zoom out" data-z=".55">−</button></div><button id="go" hidden></button><div id="card" hidden></div></div>
+<div class="key" id="key"></div>
+<script type="module" src="viz.js"></script></body></html>
