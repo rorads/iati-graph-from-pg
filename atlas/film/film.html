@@ -41,7 +41,7 @@ const CUES = [
   [MATCH, "What about the missing links?", "This payment doesn't say where it went"],
   [MATCH + 2.5 / R, "A model draws up a shortlist", "It scores every record that names the funder", () => { v.clear(false); v.jump(); }],
   [MATCH + 8.3 / R, "Claude Haiku reads both", "Looking for signs they're the same project"],
-  [MATCH + 14.9 / R, "And joins them up", "1,620 times, for payments nobody had linked"],
+  [MATCH + 14.9 / R, "And joins them up", "1,402 times, for payments nobody had linked"],
   [50.2, "Even so, 98% goes cold", "That's $1.8 trillion, and you can follow 2% of it", () => { v.by("money"); v.morph("grid", 1900); }]];
 const END = 57.2; let last = -1;
 const fade = (n, o) => { n.style.opacity = o; n.style.visibility = o > .005 ? "" : "hidden"; };

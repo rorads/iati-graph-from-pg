@@ -33,12 +33,15 @@ Data goes to `~/data/iati` (or `$IATI_DATA`), outside the repo.
 | `16_dots` | Three layouts of every activity that joins up, for the map at the top of the site (`site/dots/`) |
 | `17_match` | Worked examples for the animation of how a link is found (`site/match/`) |
 
-`film/make.py` records the short film used in the blog post, frame by frame, from the same components.
+`film/figures.py` takes the blog post's pictures and the site's sharing card from the local site. `film/make.py` records the short film used in the blog post, frame by frame, from the same components.
 
 ## Choices worth knowing
 
 - **Links count from either end.** A payment is followed if the payer points at the receiver's activity, or the receiver's
   activity points back at the payer's (or at its parent programme).
+- **Weaker fields can add links but not overrule.** Provider ids on outgoing payments, planned disbursements, the extending
+  role, and parents or children in another organisation are used (`02_refs` lists what is left out and why), unless they
+  contradict what the main payment fields say.
 - **The model only considers activities that name the funder**, in training and in use. Every declared link does that by
   construction, so letting it be a feature would leak the answer.
 - **Test precision isn't real precision.** Known-answer payments always have a right answer; most real ones don't.

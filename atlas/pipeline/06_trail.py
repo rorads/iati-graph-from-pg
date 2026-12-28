@@ -17,7 +17,7 @@ print("currency slips dropped:"); print(c.sql("select prefix, u, d, round(v/1e6)
 c.sql("select _link, prefix, u, d, v from slip").pl().write_parquet(OUT / "slips.parquet")
 
 # --- activity-to-activity edges, money running up -> down
-good = "('exact','tidy','prefix','no_prefix')"
+good = "('exact','tidy','prefix','no_prefix','old_id')"
 print("edges", save(c, f"""
  with r as (select r.*, k.kind, k.target from refs r join ref_kind k on r.me=k.me and r.ref=k.ref and r.field=k.field and r.other_org is not distinct from k.other_org
             where k.kind in {good} and k.target<>r.me),
@@ -53,8 +53,8 @@ print("tx", save(c, """
    left join orgs o on o.key=x.rkey left join family f on f.id=x.u)
  select j.*, case
    when rkey='redacted' then 'redacted'
-   when kind in ('exact','tidy','prefix','no_prefix') and torg is distinct from org and kind='exact' then 'linked'
-   when kind in ('tidy','prefix','no_prefix') and torg is distinct from org then 'linked_repaired'
+   when kind in ('exact','tidy','prefix','no_prefix','old_id') and torg is distinct from org and kind='exact' then 'linked'
+   when kind in ('tidy','prefix','no_prefix','old_id') and torg is distinct from org then 'linked_repaired'
    when (e1.up is not null or e2.up is not null) and rkey<>org then 'linked_back'
    when rkey=org or (kind in ('exact') and torg=org) then 'internal'
    when rkey is null then 'blank'

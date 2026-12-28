@@ -26,14 +26,14 @@ F["followed_split"] = {k: u for k, u in one("select cat, sum(v) from txu where e
 F["by_year"] = [dict(y=y, usd=u, followed=a, unjoined=b) for y, u, a, b in one("select y, sum(v), sum(v) filter(ending='followed'), sum(v) filter(ending='unjoined') from txu group by 1 order by 1")]
 F["excl_lenders"] = dict(zip(("usd", "followed_pct"), one("select sum(v), 100*sum(v) filter(ending='followed')/sum(v) from txu join org_labels a on a.key=org where a.kind in ('donor_gov','foundation')")[0]))
 # what is typed into the receiver-activity-id box
-F["box"] = {k: dict(n=n, usd=u) for k, n, u in one("""select case when k.kind in ('exact','tidy','prefix','no_prefix') and a.org is distinct from b.org then 'another organisation''s activity'
-   when k.kind in ('exact','tidy','prefix','no_prefix') then 'another of its own activities' when k.kind='self' then 'the same activity (itself)' when k.kind='org_id' then 'an organisation, not an activity'
+F["box"] = {k: dict(n=n, usd=u) for k, n, u in one("""select case when k.kind in ('exact','tidy','prefix','no_prefix','old_id') and a.org is distinct from b.org then 'another organisation''s activity'
+   when k.kind in ('exact','tidy','prefix','no_prefix','old_id') then 'another of its own activities' when k.kind='self' then 'the same activity (itself)' when k.kind='org_id' then 'an organisation, not an activity'
    when k.kind in ('phantom','parent') then 'an activity nobody has published' else 'unrecognisable' end, sum(r.n), sum(r.usd)
    from refs r join ref_kind k on r.me=k.me and r.ref=k.ref and r.field=k.field and r.other_org is not distinct from k.other_org left join acts a on a.id=r.me left join acts b on b.id=k.target where r.field='recv' group by 1 order by 2 desc""")}
 F["usaid_wrong_box"] = dict(zip(("n", "usd_spend", "usd_commit"), one("select count(*), sum(value_usd) filter(transactiontype_code='3'), sum(value_usd) filter(transactiontype_code='2') from t where prefix='usaid' and receiverorg_receiveractivityid is not null and receiverorg_ref is null")[0]))
 # what moving the column recovers: payments since 2018, and never the redacted ones
 F["usaid_wrong_box"]["usd_recovered"] = one("select sum(v) from txu where prefix='usaid' and ro is null and ra is not null and ending<>'redacted'")[0][0]
-F["usaid_any_real"] = one("select count(*) from refs r join ref_kind k on r.me=k.me and r.ref=k.ref and r.field=k.field where r.prefix='usaid' and r.field='recv' and k.kind in ('exact','tidy','prefix','no_prefix')")[0][0]
+F["usaid_any_real"] = one("select count(*) from refs r join ref_kind k on r.me=k.me and r.ref=k.ref and r.field=k.field where r.prefix='usaid' and r.field='recv' and k.kind in ('exact','tidy','prefix','no_prefix','old_id')")[0][0]
 F["graph"] = {k: v for k, v in json.loads((OUT / "graph_stats.json").read_text()).items() if k != "chains"}
 ev = json.loads((OUT / "lp_eval.json").read_text()); F["model"] = ev
 d = F["donors"] = []
