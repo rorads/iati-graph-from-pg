@@ -26,7 +26,7 @@ for w in want: assert (w, path[-1]) in ed, w; path.append(w)
 fc = [u for u in ups.get(path[-1], []) if A[u][1] == "GB-GOV-1"]; assert fc; path.append(sorted(fc)[-1]); path = path[::-1]
 relay = [dict(id=i, org=nm(A[i][1]), title=en(A[i][0]), link=None if k == 0 else dict(usd=ed[(path[k-1], i)][0], by_payer=ed[(path[k-1], i)][1], by_receiver=ed[(path[k-1], i)][2])) for k, i in enumerate(path)]
 L = pl.read_parquet(OUT / "links_scored.parquet")
-EX = [("GB-COH-213890-82606049",), ("US-GOV-1-72061123C00003",), ("47045-BOL-M-UNDP-4",), ("47045-BDI-Z-UNDP-1",), ("XM-DAC-41317-FP130",), ("XI-IATI-EC_ECHO-ECHO/IRQ/BUD/2023/91005",), ("GB-GOV-1-300991-103",), ("NO-BRC-971277882-QZA-22/0076",)]
+EX = [("XM-DAC-3-1-286780-35506",), ("US-GOV-1-72061123C00003",), ("47045-BOL-M-UNDP-4",), ("47045-BDI-Z-UNDP-1",), ("XM-DAC-41317-FP130",), ("XI-IATI-EC_ECHO-ECHO/IRQ/BUD/2023/91005",), ("GB-GOV-1-300991-103",), ("NO-BRC-971277882-QZA-22/0076",)]
 ex = []
 for (u,) in EX:
     r = L.filter((pl.col("u") == u) & (pl.col("p") >= .8)).row(0, named=True)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>Where the trail goes cold: following aid money through IATI</title>
-<meta name="description" content="Of $1.8 trillion in aid payments published since 2018, 1.7% can be followed to the next organisation's own record. See where the rest goes cold.">
+<meta name="description" content="Of $1.8 trillion in aid payments published since 2018, 1.8% can be followed to the next organisation's own record. See where the rest goes cold.">
 <link rel="canonical" href="https://iati.rorads.com/">
 <meta property="og:title" content="Where the trail goes cold"><meta property="og:description" content="Following $1.8 trillion of aid payments, one hand-off at a time."><meta property="og:type" content="website"><meta property="og:url" content="https://iati.rorads.com/"><meta property="og:image" content="https://iati.rorads.com/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f8a68'/%3E%3Cg fill='white'%3E%3Ccircle cx='7' cy='16' r='3.4'/%3E%3Ccircle cx='15.5' cy='16' r='2.6' opacity='.8'/%3E%3Ccircle cx='22' cy='16' r='1.8' opacity='.55'/%3E%3Ccircle cx='27' cy='16' r='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E">
@@ -16,7 +16,7 @@
 <section class="first"><div class="wrap">
 <h1>Where the trail goes cold</h1>
 <p class="lede">Governments, UN agencies and charities publish what they do with aid money in one shared open format, <a href="https://iatistandard.org/">IATI</a>. One of its promises is that you can follow a payment from the funder to the people doing the work. I took all of it and tried. Most of it doesn't join up. Here is the part that does.</p>
-<iati-dots><p>An interactive map of the 17,768 activities that join up with another organisation's. It needs JavaScript.</p></iati-dots>
+<iati-dots><p>An interactive map of the 18,584 activities that join up with another organisation's. It needs JavaScript.</p></iati-dots>
 </div></section>
 
 <section id="stops"><div class="wrap">
@@ -41,12 +41,12 @@
 <ol class="relay" id="relay-list"></ol>
 <p>Trails this long are rare. Out of 892,739 published activities, this is how many sit each number of hand-offs from the first known funder, counting only moves to a new organisation:</p>
 <div class="bars" id="hops"></div>
-<p>Only 33 activities are four or more hand-offs deep. Every one starts with the UK (26) or the Netherlands (7), two governments that ask the organisations they fund to publish IATI data as well (<a href="https://www.gov.uk/government/publications/fcdo-iati-guidelines">UK</a>, <a href="https://www.government.nl/documents/publications/2015/12/01/open-data-and-development-cooperation">Netherlands</a>).</p>
+<p>Only 50 activities are four or more hand-offs deep. Every one starts with the UK (34) or the Netherlands (16), two governments that ask the organisations they fund to publish IATI data as well (<a href="https://www.gov.uk/government/publications/fcdo-iati-guidelines">UK</a>, <a href="https://www.government.nl/documents/publications/2015/12/01/open-data-and-development-cooperation">Netherlands</a>).</p>
 </div></section>
 
 <section id="trace"><div class="wrap">
 <h2>Trace one yourself</h2>
-<p>Search 334,000 activities by title, organisation or IATI identifier. Money runs left to right.</p>
+<p>Search 335,000 activities by title, organisation or IATI identifier. Money runs left to right.</p>
 <form class="search" id="sform" role="search"><label class="vh" for="q">Search activities</label><input type="search" id="q" placeholder="Try a place, a charity or an identifier" autocomplete="off" maxlength="120"><button class="btn">Search</button></form>
 <div class="chips" id="chips" aria-label="Examples"></div>
 <div id="hits" aria-live="polite"></div>
@@ -64,14 +64,14 @@
 
 <section id="links"><div class="wrap">
 <h2>Can a model find the missing links?</h2>
-<p>Some of them. I trained a model on payments where the link was declared, then asked it to pick the matching record for payments where it wasn't. For organisations it had never seen, it chose correctly 85% of the time. Going by the most similar title alone gets 47%.</p>
+<p>Some of them. I trained a model on payments where the link was declared, then asked it to pick the matching record for payments where it wasn't. For organisations it had never seen, it chose correctly 86% of the time. Going by the most similar title alone gets 52%.</p>
 <p>Then Claude Haiku, a small and quick language model, reads both records and gives a second opinion. Here are three real ones:</p>
 <iati-match><p>An animation of how a missing link is found. It needs JavaScript.</p></iati-match>
-<p>That 85% flatters the model. In the exam there is always a right answer. In real life I estimate that only one unlinked payment in eight has a matching record to find, so a model that never says "none of these" will happily invent the rest.</p>
+<p>That 86% flatters the model. In the exam there is always a right answer. In real life I estimate that only one unlinked payment in nine has a matching record to find, so a model that never says "none of these" will happily invent the rest.</p>
 <div class="chart" id="curve"></div>
-<p>So I tested it with the right answers taken away, and used that to work out how far to trust the model and Haiku together. What survives is <b>1,620 links nobody declared, worth $7.8 billion</b>, each with roughly an 85% chance of being right. Eight of them:</p>
+<p>So I tested it with the right answers taken away, and used that to work out how far to trust the model and Haiku together. What survives is <b>1,402 links nobody declared, worth $7.3 billion</b>, each with roughly an 85% chance of being right. Eight of them:</p>
 <div class="cards" id="excards"></div>
-<p>That would lift the followable share from 1.7% to 2.2%. For most of the money, the matching record either isn't published or doesn't name its funder, and no amount of cleverness will join it. <a href="data/predicted_links.csv" download>Download the predicted links</a> (CSV, with probabilities).</p>
+<p>That would lift the followable share from 1.8% to 2.2%. For most of the money, the matching record either isn't published or doesn't name its funder, and no amount of cleverness will join it. <a href="data/predicted_links.csv" download>Download the predicted links</a> (CSV, with probabilities).</p>
 </div></section>
 
 <section id="shock"><div class="wrap">
@@ -97,6 +97,8 @@
 <ul class="plain">
 <li><b>Source.</b> The <a href="https://tables.iatistandard.org/">IATI Tables</a> download of 21 December 2026: 892,739 activities from 1,980 publishers. Anything here can be checked against the original records on <a href="https://d-portal.org/">d-portal</a>.</li>
 <li><b>Code.</b> The whole pipeline is on <a href="https://github.com/rorads/iati-graph-from-pg/tree/main/atlas">GitHub</a>. It runs on a Mac mini in under an hour. Claude built it, largely unattended, from a one-paragraph brief.</li>
+<li><b>Where the links come from.</b> The activity identifiers on payments and planned payments, on participating organisations, and on parent or child activities in another organisation, read from both ends. An activity's old identifiers count too. I left out siblings, co-funded activities and the "accountable" role, which don't reliably say who paid whom.</li>
+<li><b>A lucky test of the model.</b> The first version of this site missed some of those fields. When I added them on 28 December 2026, 212 of the links the model had predicted turned out to have been declared all along, and it had picked the right record every time. 207 of them were between two parts of Save the Children that use the same titles, so it was an easy test.</li>
 <li><b>What counts as a payment.</b> Disbursements dated 2018 to 2026, in US dollars as converted by IATI Tables. 2025 and 2026 are still being reported.</li>
 <li><b>It isn't all aid, and it is counted more than once.</b> Publishers include loans and other official flows. Money that passes through three organisations is reported by each of them, so $1.8 trillion is the sum of hand-offs and not a budget.</li>
 <li><b>Left out.</b> US military assistance, ledger journals, World Bank trust-fund records that repeat the Bank's own, two publishers whose amounts look like data-entry errors, and 14 single payments that look like the wrong currency.</li>

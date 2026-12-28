@@ -3,14 +3,14 @@
     uv run python dev.py 8765 &
     uv run --with playwright python film/make.py <out-dir> [light|dark]     # trail-*.mp4, trail-*-web.mp4 and posters
 """
-import asyncio, pathlib, shutil, subprocess, sys, json
+import asyncio, os, pathlib, shutil, subprocess, sys, json
 from playwright.async_api import async_playwright
 OUT = pathlib.Path(sys.argv[1]); FPS = 30; HERE = pathlib.Path(__file__).parent
 ids = json.loads((HERE.parent / "site/dots/data/text.json").read_text())["id"]; IDS = {"EAGER": ids.index("IE-CHY-20009090-BG186"), "TESCEA": ids.index("KE-NCB-OP.218/051/2008/095/5572-TESCEA")}
 async def record(p, scheme):
     tmp = OUT / f"frames-{scheme}"; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True); b = await p.chromium.launch(channel="chrome")
     c = await b.new_context(viewport={"width": 540, "height": 675}, device_scale_factor=2, color_scheme=scheme); g = await c.new_page(); g.on("pageerror", lambda e: print("ERR", e))
-    await g.add_init_script(f"window.IDS={json.dumps(IDS)}"); await g.route("**/film.html", lambda r: r.fulfill(body=(HERE / "film.html").read_text(), content_type="text/html")); await g.clock.install(time=0); await g.goto("http://127.0.0.1:8765/film.html")
+    await g.add_init_script(f"window.IDS={json.dumps(IDS)}"); await g.route("**/film.html", lambda r: r.fulfill(body=(HERE / "film.html").read_text(), content_type="text/html")); await g.clock.install(time=0); await g.goto(os.environ.get("ATLAS_URL", "http://127.0.0.1:8765/") + "film.html")
     for _ in range(100):
         await g.clock.run_for(50); await asyncio.sleep(.05)
         if await g.evaluate("window.film ? film.ready() : false"): break
